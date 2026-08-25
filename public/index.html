@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeatherHub API</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="nav"><div class="brand">☁ WeatherHub</div><a href="#docs">API Docs</a></header>
+<main>
+  <section class="hero"><div><span class="badge">SaaS Weather API</span><h1>Weather data, served through secure API keys.</h1><p>Create an account, generate a key, and consume structured weather data from PostgreSQL/Supabase.</p><a class="button" href="#dashboard">Open Dashboard</a></div><div class="code-card"><div>GET /api/v1/weather?city=Yogyakarta</div><pre>{
+  "count": 1,
+  "data": [{
+    "city": "Yogyakarta",
+    "temperature_c": 28.4,
+    "humidity_percent": 79,
+    "condition": "Cloudy"
+  }]
+}</pre></div></section>
+<section id="dashboard" class="panel"><h2>Dashboard</h2><div class="grid2"><div><h3>Register / Login</h3><input id="name" placeholder="Name (register only)"/><input id="email" placeholder="Email"/><input id="password" type="password" placeholder="Password (min 8 chars)"/><div class="row"><button onclick="register()">Register</button><button onclick="login()">Login</button></div><pre id="authOut"></pre></div><div><h3>API Key</h3><input id="keyName" placeholder="Key name" value="My App"/><button onclick="createKey()">Create API Key</button><pre id="keyOut"></pre><button class="danger" onclick="logout()">Logout</button></div></div></section>
+<section id="docs" class="panel"><h2>API Documentation</h2><div class="endpoint"><b>GET /api/v1/weather?city=Yogyakarta</b><span>Header: X-API-Key: wh_live_...</span></div><div class="endpoint"><b>GET /api/v1/weather/:city</b><span>Returns one city.</span></div><div class="endpoint"><b>GET /api/v1/cities</b><span>Returns all available cities.</span></div><p>JWT is used for dashboard operations. API keys are used for external data access.</p></section>
+</main>
+<footer>WeatherHub — Express.js · PostgreSQL/Supabase · JWT · Vercel</footer>
+<script src="/app.js"></script>
+</body></html>
